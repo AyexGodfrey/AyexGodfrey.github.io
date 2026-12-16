@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -19,6 +19,35 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Mission control for everything you manage.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Flutter's web bootstrap rewrites the viewport to block pinch-zoom.
+    // Put the zoomable viewport back whenever that happens (WCAG 1.4.4).
+    (function () {
+      function allowZoom() {
+        var nodes = document.querySelectorAll('meta[name="viewport"]');
+        for (var i = 0; i < nodes.length; i++) {
+          var content = nodes[i].getAttribute('content') || '';
+          var next = content
+            .replace(/,?\s*maximum-scale\s*=\s*[^,]+/gi, '')
+            .replace(/,?\s*user-scalable\s*=\s*[^,]+/gi, '')
+            .replace(/,\s*,/g, ',')
+            .replace(/^,|,$/g, '');
+          if (!/width\s*=/i.test(next)) {
+            next = 'width=device-width, initial-scale=1';
+          }
+          if (next !== content) nodes[i].setAttribute('content', next);
+        }
+      }
+      allowZoom();
+      new MutationObserver(allowZoom).observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['content']
+      });
+    })();
+  </script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
